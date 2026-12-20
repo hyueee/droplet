@@ -1159,7 +1159,7 @@ function nextWeather(){
   const m={storm:['Thunderstorm rolling in','bolt'],sun:['Scorching sun: you dry out fast','sun'],fog:['Fog: can\'t see what\'s ahead','gust'],snow:['Snow: flakes chill you','cold'],sand:['Sandstorm! Dust everywhere','sun']}[G.wx];
   if(m)alertMsg(m[0],m[1],1.8)}
 function nextRoad(){const r=G.road,v=veh();G.road=pick({hw:r==='hw'?.4:1.2,city:r==='city'?.3:1,red:r==='red'||r==='tun'?0:(v.stops?1.6:.7),tun:r==='tun'||!(LEGS[G.leg].ev||{}).tun?0:.45});
-  if(G.road==='tun'&&r!=='tun')alertMsg('Tunnel ahead: lights out, no rain','',2.2);G.rT=G.road==='red'?3.5+Math.random()*2:G.road==='tun'?5+Math.random()*2:8+Math.random()*5;setChips();
+  if(G.road==='tun'&&r!=='tun')alertMsg('Tunnel! Lights out: you can only see near your drop','',2.2);G.rT=G.road==='red'?3.5+Math.random()*2:G.road==='tun'?5+Math.random()*2:8+Math.random()*5;setChips();
   if(G.road==='red')alertMsg(v.stops?'Bus stop: you\'ll slide down':'Red light: you\'ll slide down','gust',1.6)}
 function nextLeg(){
   G.leg=(G.leg+1)%LEGS.length;G.legs++;G.legT=32;const L=LEGS[G.leg];G.wT=.01;nextWeather();setChips();
@@ -1740,6 +1740,9 @@ function drawGlass(){
         if(d.shield){ctx.strokeStyle='rgba(255,111,145,.8)';ctx.setLineDash([4,4]);ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,r*1.6+3,clock,clock+6.28);ctx.stroke();ctx.setLineDash([])}
         if(input.cling&&!G.dead){ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1.2;for(let k=0;k<3;k++){ctx.beginPath();ctx.arc(x,y,r+5+k*3,Math.PI*.3,Math.PI*.7);ctx.stroke()}}}}
     drawBolt();drawSwarm();drawHand();drawTele();
+    {G.tunA=(G.tunA||0)+((G.road==='tun'?1:0)-(G.tunA||0))*Math.min(1,lastDt*2.5);if(G.tunA>.01){const a=G.tunA,x=SX(d.x),y=SY(d.y),lamp=Math.pow(Math.max(0,Math.sin(clock*2.6)),8),rr=Math.min(GW,GH)*(.17+(G.job==='mage'?.06:0))+rad(d.m)*S,
+      g=ctx.createRadialGradient(x,y,rr*.35,x,y,rr*1.6);g.addColorStop(0,'rgba(8,6,4,0)');g.addColorStop(1,`rgba(8,6,4,${a*(.76-lamp*.3)})`);ctx.fillStyle=g;ctx.fillRect(GX,GY,GW,GH);
+      if(lamp>.05){const lx=GX+GW*((clock*.41)%1);const lg=ctx.createLinearGradient(lx-GW*.15,0,lx+GW*.15,0);lg.addColorStop(0,'rgba(255,170,80,0)');lg.addColorStop(.5,`rgba(255,170,80,${lamp*.18*a})`);lg.addColorStop(1,'rgba(255,170,80,0)');ctx.fillStyle=lg;ctx.fillRect(GX,GY,GW,GH)}}}
     if(WX[G.wx].fog&&G.road!=='tun'){const fg=ctx.createLinearGradient(GX+GW*.5,0,GX+GW,0);fg.addColorStop(0,'rgba(212,216,222,0)');fg.addColorStop(1,`rgba(212,216,222,${G.job==='mage'?.42:.82})`);ctx.fillStyle=fg;ctx.fillRect(GX,GY,GW,GH)}
   }
   const fe=ctx.createLinearGradient(0,GY,0,GY+GH);fe.addColorStop(0,'rgba(220,230,245,.12)');fe.addColorStop(.12,'rgba(220,230,245,0)');fe.addColorStop(.85,'rgba(220,230,245,0)');fe.addColorStop(1,'rgba(220,230,245,.1)');ctx.fillStyle=fe;ctx.fillRect(GX,GY,GW,GH);
