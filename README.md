@@ -1,6 +1,6 @@
 # Raindrop Rally
 
-An endless survival game about a raindrop sliding across a vehicle window on a road trip through Malaysia, Thailand, Japan, the UK, Norway and the UAE.
+An endless survival game about a raindrop sliding across a vehicle window on a 13-stop road trip across Malaysia: KLCC, Little India Brickfields, Batu Caves, Genting Highlands, the PLUS highway, Ipoh, Cameron Highlands, a kampung padi field, the Kuala Selangor fireflies, the Penang Bridge, George Town, Melaka and Putrajaya.
 
 **Play:** https://hyueee.github.io/droplet/
 
@@ -8,13 +8,16 @@ An endless survival game about a raindrop sliding across a vehicle window on a r
 - Drag up or down to steer your drop. Hold **Cling** to stop.
 - You dry out over time. Swallow droplets to stay alive, but get too heavy and you sink and steer badly. Ride through a silver splitter to cut yourself in half.
 - Danger rises every 30s: spider webs, cicaks, bee swarms, then a human hand wiping the glass.
-- Weather changes by country: monsoon storms with lightning, scorching sun, autumn leaves, fog, snow and sandstorms.
+- Hazards come from where you are: thunderstorms and truck spray on the highway, flies near food stalls (Little India, George Town, Jonker Street), bees at the Cameron farms, bats in Ipoh, mosquitoes at the firefly river, monkeys grabbing the glass at Batu Caves, hands at city traffic lights, crosswinds on the Penang Bridge.
+- Landmarks along the way: Petronas Twin Towers and KL Tower, the golden statue and rainbow stairs of Batu Caves, Genting cable cars, a toll plaza, Tudor houses and tea rows, the Penang Bridge pylons, a clan house, Melaka's Red Square and the pink mosque of Putrajaya.
+- Tap **Snap** (or press P) to save or share a photo of your ride.
 - Earn coins to buy jobs (Warrior, Healer, Ninja, Magician, Alchemist), each with a skill. Unlock rides by surviving longer: tuk-tuk, motorbike, city bus, sports car.
 
 ## Tech
 A single `index.html`:
 - **three.js (r128, from cdnjs)** renders the 3D world outside: road, traffic, buildings, lamps, weather.
-- A custom glass shader blurs the scene like a camera focused on the window and refracts it through every drop, using a per-frame normal map of the water.
+- A custom glass shader blurs the scene like a camera focused on the window and refracts it through every drop, using a per-frame normal map of the water, then adds bloom, filmic tone mapping, colour grading and a vignette.
+- Reflective metal and glass use an environment map generated from the sky.
 - Canvas 2D draws gameplay objects and UI. Sound is generated with the Web Audio API.
 - Falls back to plain WebGL or Canvas 2D if three.js or WebGL is unavailable.
 
