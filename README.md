@@ -39,3 +39,9 @@ Every window creature is a real-time 3D model (legs, wings and tongues are anima
 ## Mobile controls & leaderboard
 - **Phone:** a joystick on the left steers, Shake (tap fast) breaks you out of webs, swarms and mosquitoes, and Cling holds you in place. Hits make the phone buzz.
 - **Leaderboard:** the Ranks tab. In the Claude artifact it's shared with everyone who plays (one best score per player, with an editable name). On GitHub Pages it keeps your top rides on this device.
+
+## Car feel
+- **Cabin:** the glass sits in a car door, with a headliner, pillars, a seatbelt, a chrome strip, an armrest with window switches, a door handle, and a speaker that pulses with the beat.
+- **Rain:** the window starts dry. Rain builds up gradually and drops splash as they land. Each weather spell lasts 25–50 seconds, and you get a warning before it changes.
+- **Radio:** the 📻 button switches stations: Hype FM (tense beats), Santai FM (lo-fi), Borak FM (DJ talk) and off. The DJ and the passengers (an aunty, an uncle and a kid) chat and laugh about what's happening. Voices use your device's built-in speech, and there's also rain on the glass and an engine hum.
+- **More creatures:** dragonflies (padi fields, tea, river, lake) hover, then zip at you. Moths (KL at night, Genting, Ipoh, the firefly river) are drawn to your drop and leave dust on it until you shake them off.
