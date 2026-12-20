@@ -178,7 +178,7 @@ h3{margin:14px 0 8px;font-size:13px;color:var(--dim);font-weight:800;letter-spac
     <li><b>Seal:</b> touching the bottom rubber drains you.</li>
     <li><b>Hype:</b> close calls and big gulps fill it. Full = Fever: ×3 points and hazards can't hurt you.</li>
     <li><b>Jobs:</b> earn coins every ride, buy a job, then tap its skill button (or press E).</li>
-    <li><b>Danger rises</b> every 30s: spider webs, cicaks, bee swarms, then a human hand wiping the glass.</li>
+    <li><b>Danger rises</b> every 30s: spider webs, cicaks, bee swarms, then giant leaves sweeping the glass.</li>
     <li><b>Each place has its own dangers:</b> thunder on the highway, flies near food stalls, bees at the farms, hands at traffic lights.</li>
   </ul></section>
   <div class="foot"><p class="best" id="bestM">No ride yet.</p><button class="btn play" id="go">Play ▸</button></div>
@@ -235,7 +235,7 @@ const LEGS=[
   {id:'pg',n:'George Town',sea:'Penang heritage',c:['#3c4f86','#f2a98a','#7a7090','#3a3248','#1e1a22','#ffcf8a'],wx:{sun:1.4,drizzle:.8,downpour:.5},mid:['pgshop','pgshop','pgshop','palm','pgshop'],far:'hills',spd:.55,obs:{fly:2.2,poop:2.2,cicak:2},ev:{flies:2,hand:1.4,swarm:.3},land:'clan'},
   {id:'ml',n:'Melaka',sea:'Red Square & Jonker Street',c:['#3a4a7e','#f4a07a','#7a6a80','#3a2a30','#1e1618','#ffcf8a'],wx:{sun:1.3,drizzle:.9,downpour:.5},mid:['pgshop','trishaw','pgshop','trishaw','palm'],far:'hills',spd:.5,obs:{fly:2.2,poop:1.6},ev:{flies:2,hand:1.5,swarm:.3},land:'redsq',shop:'ml'},
   {id:'pj',n:'Putrajaya',sea:'Pink mosque by the lake',c:['#5a8fcf','#ffd2a8','#8aa0b8','#4a5a6a','#2a323a','#fff2d0'],wx:{sun:1.4,storm:1,drizzle:.6},mid:['pjbld','tree','pjbld','palm','pjbld'],far:'hills',spd:.9,obs:{sticker:1.4,crack:1.3},ev:{bolt:1.2,swarm:.4,hand:.4},land:'putra'}];
-const TUN=['#1d1209','#3b2512','#2a1a0c','#1b1108','#0c0804','#ffa24a'].map(hex);
+const TUN=['#5a4632','#9a7a56','#7a5e44','#5a4634','#3a2c20','#ffb868'].map(hex);
 const ROAD={hw:{n:'Highway',kmh:110,s:1},city:{n:'City',kmh:50,s:.6,bump:.3},red:{n:'Red light',kmh:0,s:0},tun:{n:'Tunnel',kmh:80,s:.85}};
 const VEH=[
   {id:'car',n:'Sedan',d:'Balanced',spd:1,bump:1,gust:1,mult:1,unlock:0,top:1},
@@ -532,7 +532,7 @@ T3.update=function(){
   const C=(a,t)=>new THREE.Color(a[0]/255,a[1]/255,a[2]/255);
   T3.skyMat.uniforms.top.value.copy(C(P[0]));T3.skyMat.uniforms.bot.value.copy(C(P[1]));T3.skyMat.uniforms.sun.value=(wxk==='sun'||wxk==='sand')?1.2:0;
   const fogc=C(mixc(P[1],P[0],.35));sc.fog.color.copy(fogc);
-  const fr={fog:[6,85],snow:[12,140],sand:[8,110],storm:[20,220],downpour:[15,170]}[wxk]||[30,320];sc.fog.near=tun?3:fr[0];sc.fog.far=tun?70:fr[1];
+  const fr={fog:[6,85],snow:[12,140],sand:[8,110],storm:[20,220],downpour:[15,170]}[wxk]||[30,320];sc.fog.near=tun?12:fr[0];sc.fog.far=tun?170:fr[1];
   const lum=(P[1][0]+P[1][1]+P[1][2])/765;
   T3.hemi.color.copy(C(mixc(P[0],[255,255,255],.3)));T3.hemi.groundColor.copy(C(P[4]));T3.hemi.intensity=Math.max(.75,.35+lum*.8)*(1+skyFlash*1.6);
   T3.sun.intensity=wxk==='sun'||wxk==='sand'?.9:.25;T3.sun.color.copy(C(mixc(P[5],[255,255,255],.4)));
@@ -1007,7 +1007,7 @@ function crRender(){if(!T3.ok)return;crInit();const live={},dt=lastDt||.016;
       use('o'+o.id,k,x,y,size,ang,st)}
     if(sw){const cx=SX(sw.x),cy=SY(sw.y),R0=(sw.st==='drink'?rad(G.d.m)+2:6)*S;for(let i=0;i<sw.n;i++){const a=clock*(4+i%3)+i*2.1+sw.id,q=R0*(.7+.35*Math.sin(clock*3+i)),x=cx+Math.cos(a)*q,y=cy+Math.sin(a*1.3)*q*.8;
       use('s'+i,sw.bat?'bat':'bee',x,y,Math.max(5,S*1.9)*(sw.bat?4.6:3.4),Math.atan2(Math.cos(a*1.3)*1.3*.8,-Math.sin(a))+(sw.st==='dash'?0:0),{fly:1})}}}
-  if(G&&running){const h=G.hand;if(h&&h.warn<=0){const w=h.w*S,pos=h.p,hx=h.v?SX(h.x):GX+GW*pos,hy=h.v?GY+GH*pos:SY(h.y);let c=CR.list.hand;if(!c){c=CR.list.hand={kind:'hand',g:handModel(),b:null,t:0};CR.sc.add(c.g)}live.hand=1;c.g.position.set(hx,-hy,40);c.g.scale.setScalar(w*1.05);c.g.rotation.set(0,.15,h.v?Math.PI:-Math.PI/2)}
+  if(G&&running){const h=G.hand;if(h&&h.warn<=0){const w=h.w*S,pos=h.p,hx=h.v?SX(h.x):GX+GW*pos,hy=h.v?GY+GH*pos:SY(h.y);let c=CR.list.hand;if(!c){c=CR.list.hand={kind:'hand',g:bigLeafModel(),b:null,t:0};CR.sc.add(c.g)}live.hand=1;c.g.position.set(hx,-hy,40);c.g.scale.setScalar(w*1.25);c.g.rotation.set(Math.sin(clock*13)*.35,Math.sin(clock*9)*.2,h.v?-Math.PI/2:0);c.g.userData.blade.rotation.x=Math.sin(clock*17)*.25}
     const b=G.ban;if(b&&b.st==='fly'){const k=Math.min(1,b.t/.7),tx=SX(G.cam+b.trx),ty=SY(b.ty),x=b.sx+(tx-b.sx)*k,y=b.sy+(ty-b.sy)*k-Math.sin(k*Math.PI)*GH*.25;let c=CR.list.ban;if(!c){c=CR.list.ban={kind:'ban',g:bananaModel(),t:0};CR.sc.add(c.g)}live.ban=1;c.g.position.set(x,-y,30);c.g.scale.setScalar(S*(2+k*k*14));c.g.rotation.set(clock*9,clock*5,clock*7)}
     for(const o of G.obs)if(o.k==='peel'){const key='p'+o.id;let c=CR.list[key];if(!c){c=CR.list[key]={kind:'peel',g:peelModel(),t:0};CR.sc.add(c.g)}live[key]=1;c.g.position.set(SX(o.x),-SY(o.y),0);c.g.scale.setScalar(S*13);c.g.rotation.set(-.3,0,o.rot)}}
   for(const k in CR.list)if(!live[k]){CR.sc.remove(CR.list[k].g);delete CR.list[k]}
@@ -1097,6 +1097,11 @@ function monkeyModel(){const g=new THREE.Group(),fur=RM('mfur',()=>new THREE.Mes
 function bananaModel(){const g=new THREE.Group(),y=RM('banY',()=>new THREE.MeshStandardMaterial({map:rtex('ban',64,64,(x,W,H)=>{x.fillStyle='#f2cf3a';x.fillRect(0,0,W,H);for(let i=0;i<40;i++){x.fillStyle='rgba(90,60,20,.6)';x.beginPath();x.arc(Math.random()*W,Math.random()*H,1+Math.random()*1.6,0,7);x.fill()}x.fillStyle='rgba(120,160,40,.4)';x.fillRect(0,0,W,6)}),roughness:.45})),b=RM('banB',()=>new THREE.MeshStandardMaterial({color:0x3a2a14,roughness:.6}));
   for(let i=0;i<9;i++){const t=i/8,a=(t-.5)*1.6,r=.09*Math.sin(Math.PI*(.12+t*.76))+.015;sph(g,i===0||i===8?b:y,r,Math.sin(a)*.42,-Math.cos(a)*.42+.42,0,1,1,1)}return g}
 function peelModel(){bananaModel();const g=new THREE.Group(),y=RM('banY',()=>null),b=RM('banB',()=>null);for(let i=0;i<4;i++){const p=new THREE.Group();p.rotation.z=i*Math.PI/2+.4;g.add(p);sph(p,y,.12,0,.26,0,.9,1.8,.3);sph(p,RM('banI',()=>new THREE.MeshStandardMaterial({color:0xf4ecc8,roughness:.7})),.08,0,.24,.03,.8,1.6,.2)}sph(g,y,.11,0,0,.03,1,1,.8);sph(g,b,.05,0,0,.12);return g}
+function bigLeafModel(){const g=new THREE.Group(),lm=RM('bleaf',()=>new THREE.MeshStandardMaterial({color:0x8aa070,map:rtex('bleaf',256,128,(x,W,H)=>{const gg=x.createLinearGradient(0,0,0,H);gg.addColorStop(0,'#3f7a2a');gg.addColorStop(.5,'#6aa83a');gg.addColorStop(1,'#3a6e26');x.fillStyle=gg;x.fillRect(0,0,W,H);
+    x.strokeStyle='rgba(220,240,160,.35)';x.lineWidth=1;for(let i=0;i<W;i+=5){x.beginPath();x.moveTo(i,H/2);x.lineTo(i+14,0);x.moveTo(i,H/2);x.lineTo(i+14,H);x.stroke()}x.fillStyle='#d8e8a0';x.fillRect(0,H/2-3,W,6);for(let i=0;i<30;i++){x.fillStyle='rgba(120,90,30,.35)';x.beginPath();x.arc(Math.random()*W,Math.random()*H,1+Math.random()*4,0,7);x.fill()}}),side:THREE.DoubleSide,roughness:.55}));
+  const sh=new THREE.Shape(),N=24;sh.moveTo(0,0);for(let i=1;i<=N;i++){const t=i/N,w=.36*Math.sin(Math.PI*Math.min(1,t*1.05))*(i%5===2?.7:1);sh.lineTo(t*2.4,w)}for(let i=N;i>=0;i--){const t=i/N,w=.36*Math.sin(Math.PI*Math.min(1,t*1.05))*(i%6===3?.72:1);sh.lineTo(t*2.4,-w)}
+  const geo=new THREE.ShapeGeometry(sh,2),pa=geo.attributes.position,uv=geo.attributes.uv;for(let i=0;i<pa.count;i++){const x=pa.getX(i),y=pa.getY(i);uv.setXY(i,x/2.4,y/.8+.5);pa.setZ(i,Math.abs(y)*.35-x*x*.04)}geo.computeVertexNormals();
+  const blade=new THREE.Mesh(geo,lm);g.add(blade);const st=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,1.4,8),RM('bstem',()=>new THREE.MeshStandardMaterial({color:0x6a8a3a,roughness:.6})));st.rotation.z=Math.PI/2;st.position.x=-.7;g.add(st);g.userData.blade=blade;return g}
 function handModel(){const g=new THREE.Group(),skin=RM('hskin',()=>new THREE.MeshStandardMaterial({color:0xc89070,map:rtex('hsk',128,128,(x,W,H)=>{const gg=x.createRadialGradient(W/2,H*.6,10,W/2,H/2,W*.7);gg.addColorStop(0,'#f2c2a4');gg.addColorStop(1,'#c88a68');x.fillStyle=gg;x.fillRect(0,0,W,H);x.strokeStyle='rgba(150,80,60,.35)';x.lineWidth=1.5;for(const [a,b2,c,d2] of[[20,70,110,40],[15,85,100,75],[40,110,60,30]]){x.beginPath();x.moveTo(a,b2);x.quadraticCurveTo(64,64,c,d2);x.stroke()}speck(x,W,H,.08)}),roughness:.55})),
     sl=RM('sleeve',()=>new THREE.MeshStandardMaterial({color:0x2a3446,roughness:.9})),U=CR.U,V=(a,b,c)=>new THREE.Vector3(a,b,c);
   crMesh(g,U.sph,skin,0,0,0,.42,.48,.16);for(let i=0;i<4;i++){const x0=-.27+i*.18,len=[.36,.42,.4,.3][i],a=(i-1.5)*.09;let p=V(x0,.4,0);for(let k=0;k<3;k++){const l=len*[.45,.32,.25][k],q=p.clone().add(V(Math.sin(a)*l,Math.cos(a)*l,k===2?-.02:.01)),m=new THREE.Mesh(U.cyl,skin);g.add(m);crRod(m,p,q,.075-k*.01);crMesh(g,U.sph,skin,q.x,q.y,q.z,.075-k*.01);if(k===0)crMesh(g,U.sph,skin,p.x,p.y,p.z,.085);p=q}
@@ -1206,7 +1211,7 @@ function spawnObs(x){
   o.minD=99;G.obs.push(o);
 }
 const HAZ={sticker:1,bug:1,crack:1,spider:1,poop:1,leaf:1,web:1,cicak:1};
-const LV=[null,{n:'Warm-up',new:'Cracks, bugs and stickers'},{n:'Danger 2',new:'Spider webs, spiders and oil'},{n:'Danger 3',new:'Cicaks and bee swarms'},{n:'Danger 4',new:'A human hand wipes the glass'},{n:'Danger 5',new:'Faster storms, angrier bees'},{n:'Danger 6',new:'Everything, all at once'}];
+const LV=[null,{n:'Warm-up',new:'Cracks, bugs and stickers'},{n:'Danger 2',new:'Spider webs, spiders and oil'},{n:'Danger 3',new:'Cicaks and bee swarms'},{n:'Danger 4',new:'Giant leaves sweep the glass'},{n:'Danger 5',new:'Faster storms, angrier bees'},{n:'Danger 6',new:'Everything, all at once'}];
 
 /* ---------- juice ---------- */
 const JU={conf:[],rip:[],flash:0,flashC:'255,255,255'};
@@ -1256,7 +1261,7 @@ function handUpdate(dt){
   const d=G.d,v=veh();
   if(!G.hand){const he=(LEGS[G.leg].ev||{}).hand||.5;if(G.lvl<4&&!(he>=1.2&&G.lvl>=2)&&!(he>=2))return;G.handT-=dt*he*(G.road==='red'?2.5:1);if(G.handT<=0){G.handT=Math.max(6,15-G.lvl*1.5)+Math.random()*6;const vert=Math.random()<.5;
       G.hand=vert?{v:1,x:G.cam+VW*(.45+Math.random()*.35),w:20,warn:Math.max(1.05,1.6-(G.lvl-4)*.15),act:.55,p:0}:{v:0,y:v.top+10+Math.random()*(70-v.top),w:18,warn:Math.max(1.05,1.6-(G.lvl-4)*.15),act:.6,p:0};
-      G.hand.monkey=false;if(T3.ok){spawnCar('escort');const e=T3.cars[T3.cars.length-1];e.position.x=T3.cam.position.x+(vert?-30:-40);e.userData.ex=vert?-.4:-2.4}alertMsg(G.hand.monkey?'A monkey is grabbing the glass!':(vert?'Hand incoming! Stop before the stripe':'Hand incoming! Get out of the stripe'),'truck',1.4)}return}
+      G.hand.monkey=false;alertMsg(vert?'Giant leaf falling! Stay out of the stripe':'Giant leaf blowing across! Get out of the stripe','leaf',1.4);sfx('close')}return}
   const h=G.hand;
   if(h.warn>0){h.warn-=dt;return}
   const p0=h.p;h.p=Math.min(1,h.p+dt/h.act);
@@ -1265,10 +1270,10 @@ function handUpdate(dt){
   G.drops=G.drops.filter(o=>!(inBand(o)&&swept(o)));
   for(const o of G.obs)if(TRANS[o.k]&&inBand(o)&&swept(o))o.dead=true;G.obs=G.obs.filter(o=>!o.dead);
   if(!G.dead&&inBand(d)&&swept(d)&&!h.hit){h.hit=1;
-    if(G.fever>0||d.ghost>0||d.inv>0)pop(d.x,d.y-12,'Slipped through the fingers!','#ffd23f');
-    else if(d.shield){d.shield=0;d.inv=1.2;pop(d.x,d.y-12,'Umbrella blocked the hand','#6fe3ff')}
+    if(G.fever>0||d.ghost>0||d.inv>0)pop(d.x,d.y-12,'Slipped under the leaf!','#ffd23f');
+    else if(d.shield){d.shield=0;d.inv=1.2;pop(d.x,d.y-12,'Umbrella blocked the leaf','#6fe3ff')}
     else die('hand')}
-  if(h.p>=1){if(!h.hit&&(h.v?Math.abs(d.x-h.x)<h.w/2+10:Math.abs(d.y-h.y)<h.w/2+8)){addScore(120,'Dodged the hand!','#ffb38a');punch('255,200,160',.5);addHype(25)}G.hand=null}
+  if(h.p>=1){if(!h.hit&&(h.v?Math.abs(d.x-h.x)<h.w/2+10:Math.abs(d.y-h.y)<h.w/2+8)){addScore(120,'Dodged the leaf!','#ffb38a');punch('255,200,160',.5);addHype(25)}G.hand=null}
 }
 function doSplit(){
   if(!G||!running||G.dead||G.splitCd>0)return;const d=G.d;
@@ -1431,7 +1436,7 @@ function dropUpdate(dt){
 
 function die(c){
   if(G.dead)return;G.dead={c,t:0};G.shake=.3;G.slow=.9;punch(c==='bolt'?'220,210,255':'255,90,90',0);for(let k=0;k<14;k++){const a=Math.random()*6.28;G.parts.push({x:G.d.x,y:G.d.y,vx:Math.cos(a)*(30+Math.random()*40),vy:Math.sin(a)*(30+Math.random()*40),l:.8,c:[200,235,255]})}sfx('die');
-  const msg={evap:'Your drop dried up',seal:'Drained into the window seal',bolt:'Struck by lightning',hand:'Wiped away by a human hand'}[c];
+  const msg={evap:'Your drop dried up',seal:'Drained into the window seal',bolt:'Struck by lightning',hand:'Swept away by a giant leaf'}[c];
   pop(G.d.x,G.d.y-10,c==='hand'?'SWIPE':c==='bolt'?'ZAP':c==='seal'?'Glug…':'Poof…','#fff',26);
   setTimeout(()=>showResult(msg),1300);
 }
