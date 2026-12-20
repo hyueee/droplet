@@ -35,3 +35,7 @@ Every window creature is a real-time 3D model (legs, wings and tongues are anima
 - **Cockroach (city food streets):** takes off and flies straight at you.
 - **Bee swarm:** stops, then dashes at you in a straight line.
 - **Bats (Ipoh caves):** send out a sonar ring that flips your controls if it touches you.
+
+## Mobile controls & leaderboard
+- **Phone:** a joystick on the left steers, Shake (tap fast) breaks you out of webs, swarms and mosquitoes, and Cling holds you in place. Hits make the phone buzz.
+- **Leaderboard:** the Ranks tab. In the Claude artifact it's shared with everyone who plays (one best score per player, with an editable name). On GitHub Pages it keeps your top rides on this device.
