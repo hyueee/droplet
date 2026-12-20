@@ -25,3 +25,13 @@ No build step. Open `index.html` in a browser, or serve the folder with any stat
 
 ## Credits
 Creature and pickup art on the window (bees, flies, spiders, webs, cicak, monkey, bats, mosquitoes, leaves, umbrella, bugs, hand) comes from Microsoft's [Fluent UI Emoji](https://github.com/microsoft/fluentui-emoji), MIT licence (see `img/LICENSE-fluentui-emoji.txt`).
+
+## Creature skills
+Every window creature is a real-time 3D model (legs, wings and tongues are animated) and each one has a move. A red **!** and a dashed line warn you before it fires.
+- **Spider:** spits a web glob along the line. If it misses, it leaves a fresh web on the glass.
+- **Fly:** locks on, then dive-bombs you for a big sip.
+- **Mosquito (firefly river):** latches on and drinks until you wiggle it off.
+- **Cicak:** stops, aims, then snaps its tongue out and pulls you in.
+- **Cockroach (city food streets):** takes off and flies straight at you.
+- **Bee swarm:** stops, then dashes at you in a straight line.
+- **Bats (Ipoh caves):** send out a sonar ring that flips your controls if it touches you.
