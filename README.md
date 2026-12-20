@@ -22,3 +22,6 @@ A single `index.html`:
 - Falls back to plain WebGL or Canvas 2D if three.js or WebGL is unavailable.
 
 No build step. Open `index.html` in a browser, or serve the folder with any static host.
+
+## Credits
+Creature and pickup art on the window (bees, flies, spiders, webs, cicak, monkey, bats, mosquitoes, leaves, umbrella, bugs, hand) comes from Microsoft's [Fluent UI Emoji](https://github.com/microsoft/fluentui-emoji), MIT licence (see `img/LICENSE-fluentui-emoji.txt`).
