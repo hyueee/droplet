@@ -1043,11 +1043,11 @@ function skillsUpdate(dt){const d=G.d,r=rad(d.m),v=veh(),lv=G.lvl,rel=x=>x-G.cam
       if(o.aim>0){o.aim-=dt;o.rest=Math.max(o.rest,.05);const ta=Math.atan2(d.y-o.y,d.x-o.x);if(o.aim>.25){let da=ta-o.a;da=Math.atan2(Math.sin(da),Math.cos(da));o.a+=clamp(da,-6*dt,6*dt)}o.trx=0;
         if(o.aim<=0){o.lash=.2;sfx('plip');const ex=o.x+Math.cos(o.a)*26,ey=o.y+Math.sin(o.a)*26;if(d.ghost<=0&&segD(d.x,d.y,[o.x,o.y],[ex,ey])<r+1.8){if(d.charge>0)smash(o);else if(free())pop(d.x,d.y-10,'Tongue missed!','#ffd23f');else{d.x+= (o.x-d.x)*.25;d.y+=(o.y-d.y)*.25;d.ty=d.y;if(hurt(d,.75,'Tongue snap!',o))d.stun=.55;shake(.3)}}o.rest=1.2}}
       else if(o.sk<=0&&dd<34&&dd>6){o.aim=Math.max(.45,.75-lv*.05);o.sk=Math.max(2,4.5-lv*.4)+Math.random()*1.5}}
-    if(o.k==='bug'&&crKindZ(o)==='roach'){
+    if(o.k==='bug'&&crKind(o)!=='ant'){
       if(o.fly){o.x+=o.fvx*dt;o.y+=o.fvy*dt;if(!o.hitF&&d.ghost<=0&&Math.hypot(o.x-d.x,o.y-d.y)<r+o.r){o.hitF=1;if(d.charge>0)smash(o);else if(!free()){d.py+=(d.y<o.y?-1:1)*60;hurt(d,.6,'Flying cockroach!!',o);shake(.35)}}if(o.y<-10||o.y>110||o.x<G.cam-20||o.x>G.cam+VW*1.6)o.dead=1}
-      else{o.sk=(o.sk??(2+Math.random()*3))-dt;const ah=o.x-d.x;
-        if(o.aim>0){o.aim-=dt;o.rot=(o.rot||0)+Math.sin(clock*40)*.05;if(o.aim<=0){const dx=o.trx-rel(o.x),dy=o.ty-o.y,L=Math.hypot(dx,dy)||1,sp=85+lv*8;o.fly=1;o.fvx=dx/L*sp;o.fvy=dy/L*sp;o.passed=true;sfx('hurt')}}
-        else if(o.sk<=0&&ah>8&&ah<60&&lv>=2){o.aim=.6;o.trx=rel(d.x);o.ty=d.y;o.sk=99}}}}
+      else{const ah=o.x-d.x;if(ah<75&&ah>8)o.sk=(o.sk??(.4+Math.random()*1.2))-dt;if(!(o.aim>0)&&ah<75&&ah>14){o.x-=(5+lv)*dt;o.rot=(o.rot||0)*.9}
+        if(o.aim>0){o.aim-=dt;o.rot=(o.rot||0)+Math.sin(clock*40)*.05;if(o.aim<=0){const dx=o.trx-rel(o.x),dy=o.ty-o.y,L=Math.hypot(dx,dy)||1,sp=85+lv*8;o.fly=1;o.fvx=dx/L*sp;o.fvy=dy/L*sp;o.passed=true;sfx('hurt');pop(o.x,o.y-6,crKind(o)==='roach'?'Flying cockroach!!':'Beetle takes off!','#ffb060')}}
+        else if(o.sk<=0&&ah>8&&ah<75){o.aim=Math.max(.45,.7-lv*.04);o.trx=rel(d.x);o.ty=d.y;o.sk=99}}}}
   for(const p of G.proj){p.rx+=p.vx*dt;p.y+=p.vy*dt;p.left-=Math.hypot(p.vx,p.vy)*dt;const dx=rel(d.x)-p.rx,dy=d.y-p.y;
     if(Math.hypot(dx,dy)<r+1.6&&d.ghost<=0){p.done=1;if(d.charge>0)pop(d.x,d.y-10,'Punched through the web!','#fff');else if(d.shield){d.shield=0;d.inv=1;pop(d.x,d.y-10,'Umbrella blocked the web','#6fe3ff')}else if(free())pop(d.x,d.y-10,'Web fizzled','#ffd23f');else{d.trap=1.3+lv*.15;input.wig=0;pop(d.x,d.y-12,'Web shot! Wiggle out','#eee');sfx('hurt');shake(.25)}}
     else if(p.left<=0||p.y<2||p.y>98){p.done=1;G.obs.push({k:'web',x:G.cam+p.rx,y:clamp(p.y,v.top+4,96),r:5.5,id:(Math.random()*1e6)|0,minD:99})}}
