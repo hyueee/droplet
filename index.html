@@ -34,6 +34,7 @@ button:focus-visible{outline:3px solid var(--you);outline-offset:3px}
 #lvl{color:#fff;background:rgba(255,77,77,.75);border-color:transparent}
 #leg{color:var(--gold);border-color:rgba(255,198,92,.35)}
 #shield{color:var(--you)}
+#sndHint{pointer-events:auto;font-size:12px;font-weight:800;padding:5px 11px;border-radius:99px;background:#ffd23f;color:#111;border:0;animation:shk .6s 3}#sndHint[hidden]{display:none}
 #snd,#radio{pointer-events:auto;font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:rgba(10,12,20,.55);border:1px solid rgba(255,255,255,.14)}
 #alert{position:fixed;left:50%;transform:translateX(-50%);padding:7px 16px;border-radius:99px;font-weight:800;font-size:15px;background:var(--hot);color:#fff;pointer-events:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 #alert.bolt{background:#8f6bff}#alert.sun{background:#f0a030;color:#231400}#alert.gust{background:#3b8cff}#alert.truck{background:#e0e4ee;color:#111}#alert.leaf{background:#d9692e}#alert.cold{background:#bfe9ff;color:#0b2433}
@@ -100,7 +101,7 @@ button:focus-visible{outline:3px solid var(--you);outline-offset:3px}
     <div class="mtr hype"><i class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c.5 3.5-2 5-3 7.5C9 12 10 14 11 14c-.6-2 .8-3.4 2-4.5.3 2.4 3 3.6 3 7A6 6 0 0 1 4 17c0-4 3-6 4-9 .6 1.4 1 2.6.7 4C11 10 13 7 13 2z" fill="currentColor"/></svg></i><div class="bar"><i id="hfill" style="width:0"></i></div><b id="hnum">0%</b><span id="hlab">Hype</span></div>
   </div>
   <div class="hr"><div class="place"><b id="leg">Malaysia · Monsoon</b><span><span id="wx">Drizzle</span> · <span id="rd">City</span></span></div>
-    <div class="row"><span class="badge lv" id="lvl">Warm-up</span><span class="badge sh" id="shield" hidden>Umbrella</span><button id="snap" aria-label="Snap a photo">Snap</button><button id="radio" aria-label="Change radio station">📻 Hype FM</button><button id="snd" aria-label="Toggle sound">Sound on</button></div></div>
+    <div class="row"><span class="badge lv" id="lvl">Warm-up</span><span class="badge sh" id="shield" hidden>Umbrella</span><button id="snap" aria-label="Snap a photo">Snap</button><button id="sndHint" hidden aria-label="Turn on sound">🔊 Tap for sound</button><button id="radio" aria-label="Change radio station">📻 Hype FM</button><button id="snd" aria-label="Toggle sound">Sound on</button></div></div>
 </div>
 <div id="alert" hidden></div>
 <div id="hint" hidden>Drag up or down anywhere to steer</div>
@@ -312,6 +313,16 @@ function auInit(){
     AU.dr=C.createGain();AU.dr.gain.value=0;const dl=C.createBiquadFilter();dl.type='lowpass';dl.frequency.value=420;dl.Q.value=3;dl.connect(AU.dr);AU.dr.connect(AU.mus);AU.drf=dl;
     AU.do=[0,1].map(i=>{const o=C.createOscillator();o.type='sawtooth';o.frequency.value=55*(i?1.0595:1);o.detune.value=i?7:-7;o.connect(dl);o.start();return o})}catch(e){AU.c=null}
 }
+function silentWav(){const sr=8000,n=sr/2,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++)v.setInt16(44+i*2,(Math.random()-.5)*2,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function auUnlock(){if(!AU.on)return;try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+  auInit();const C=AU.c;if(!C)return;if(C.state!=='running')C.resume().then(auHint).catch(()=>{});
+  if(!AU.prim){AU.prim=1;try{const b=C.createBuffer(1,1,22050),s=C.createBufferSource();s.buffer=b;s.connect(C.destination);s.start(0)}catch(e){}
+    try{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
+  try{if(!AU.el){const a=document.createElement('audio');a.setAttribute('playsinline','');a.setAttribute('webkit-playsinline','');a.loop=true;a.src=silentWav();AU.el=a}if(AU.el.paused)AU.el.play().catch(()=>{})}catch(e){}
+  setTimeout(auHint,250)}
+function auHint(){const el=$('sndHint');if(!el)return;el.hidden=!(running&&AU.on&&AU.c&&AU.c.state!=='running')}
+['pointerdown','touchstart','touchend','click','keydown'].forEach(ev=>addEventListener(ev,auUnlock,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AU.c&&AU.on){AU.c.resume().catch(()=>{});if(AU.el&&AU.el.paused)AU.el.play().catch(()=>{})}else if(document.hidden&&AU.el)AU.el.pause()});
 function tone(f1,f2,dur,type,vol,dest,at){const C=AU.c;if(!C)return;const t=at||C.currentTime,o=C.createOscillator(),g=C.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest||AU.m);o.start(t);o.stop(t+dur+.03)}
 function nz(dur,type,f,vol,dest,at){const C=AU.c;if(!C)return;const t=at||C.currentTime,s=C.createBufferSource();s.buffer=AU.nb;const fl=C.createBiquadFilter();fl.type=type;fl.frequency.value=f;const g=C.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(dest||AU.m);s.start(t,Math.random());s.stop(t+dur+.05)}
 const SFX={plip:()=>tone(700+Math.random()*400,1500,.08,'sine',.1),thunder:()=>{nz(.2,'highpass',2000,.45);nz(2.8,'lowpass',160,1)},beep:()=>tone(880,880,.08,'square',.05),
@@ -1941,7 +1952,7 @@ function showResult(msg){
   $('res').hidden=false;$('rankR').textContent='';lbFill($('lbMini'),lbRows(),5);lbSubmit({n:nick(),s:sc,t:+t.toFixed(1),km:+G.km.toFixed(1),p:LEGS[G.leg].n,v:veh().n,at:Date.now()}).then(lbRender);
 }
 function start(){
-  auInit();newRun();running=true;for(const id of['menu','res'])$(id).hidden=true;for(const id of['hud','cling','hint'])$(id).hidden=false;if(TOUCH){$('joy').hidden=false;$('shake').hidden=false;$('hint').hidden=true}const J=job();const sb=$('skill');sb.hidden=!J.cd;sb.style.setProperty('--jc',J.col);$('skN').textContent=J.sk||'';
+  auUnlock();setTimeout(auHint,600);newRun();running=true;for(const id of['menu','res'])$(id).hidden=true;for(const id of['hud','cling','hint'])$(id).hidden=false;if(TOUCH){$('joy').hidden=false;$('shake').hidden=false;$('hint').hidden=true}const J=job();const sb=$('skill');sb.hidden=!J.cd;sb.style.setProperty('--jc',J.col);$('skN').textContent=J.sk||'';
   $('lvl').textContent='Warm-up';$('hint').style.opacity=1;setTimeout(()=>{$('hint').style.opacity=0},5000);setSnd();
   const L=LEGS[0];$('stC').textContent=L.n;$('stS').textContent=L.sea;$('stampBox').hidden=false;setTimeout(()=>{$('stampBox').hidden=true},1800);
 }
@@ -1955,7 +1966,8 @@ function boot(){
   document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.pane').forEach(pn=>pn.hidden=pn.dataset.p!==b.dataset.t)}));
   $('again').addEventListener('click',start);
   $('toMenu').addEventListener('click',()=>{renderMenu();$('res').hidden=true;$('menu').hidden=false;G=null});
-  $('snd').addEventListener('click',()=>{AU.on=!AU.on;store.set('rr4-mute',AU.on?'0':'1');setSnd()});
+  $('snd').addEventListener('click',()=>{AU.on=!AU.on;store.set('rr4-mute',AU.on?'0':'1');setSnd();if(AU.on){auUnlock();setTimeout(()=>{if(AU.c&&AU.c.state==='running'){tone(660,990,.12,'triangle',.2);say('Sound on!','dj')}},150)}else if(AU.el)AU.el.pause()});
+$('sndHint').addEventListener('click',()=>{auUnlock();setTimeout(()=>{auHint();if(AU.c&&AU.c.state==='running')tone(660,990,.12,'triangle',.2)},200)});
 $('radio').addEventListener('click',()=>{auInit();AU.station=(AU.station+1)%4;setRadio();if(AU.c&&AU.on){nz(.45,'bandpass',2800,.22);AU.step=0}if('speechSynthesis' in window)try{speechSynthesis.cancel()}catch(e){}VO.dj=AU.station===2?1.2:3;if(AU.station<3){VO.t=clock;setTimeout(()=>say(STA[AU.station].n+', '+STA[AU.station].f+'!','dj'),500)}});
   $('copy').addEventListener('click',()=>{const fail=()=>{const s=$('shareTxt');s.textContent=shareText;s.hidden=false};try{navigator.clipboard.writeText(shareText).then(()=>{$('copy').textContent='Copied'},fail)}catch(e){fail()}});
   cv.addEventListener('pointerdown',e=>{if(!G||!running)return;input.drag=true;input.y0=input.cy=e.clientY;input.ty0=G.d.ty;input.revAt=G.d.rev>0;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
@@ -1974,7 +1986,7 @@ $('radio').addEventListener('click',()=>{auInit();AU.station=(AU.station+1)%4;se
   cb.addEventListener('contextmenu',e=>e.preventDefault());
   addEventListener('keydown',e=>{if(e.key==='e'||e.key==='Shift')useSkill();if(e.key==='p'&&G)snap();if(['ArrowUp','ArrowDown','w','s'].includes(e.key))input.wig=(input.wig||0)+14;if(e.key==='ArrowUp'||e.key==='w')input.up=1;if(e.key==='ArrowDown'||e.key==='s')input.dn=1;if(e.key===' '){input.cling=true;cb.classList.add('on');if(running)e.preventDefault()}});
   addEventListener('keyup',e=>{if(e.key==='ArrowUp'||e.key==='w')input.up=0;if(e.key==='ArrowDown'||e.key==='s')input.dn=0;if(e.key===' '){input.cling=false;cb.classList.remove('on')}});
-  window.__rr={T3,spawnLandmark,spawnCar,spawnProp,start,G:()=>G,input,nextLeg:()=>nextLeg(),setVeh:v=>{vehSel=v},setJob:j=>{jobSel=j;const o=owned();if(!o.includes(j)){o.push(j);store.set('rr5-owned',JSON.stringify(o))}},useSkill,doSplit};
+  window.__rr={AU,T3,spawnLandmark,spawnCar,spawnProp,start,G:()=>G,input,nextLeg:()=>nextLeg(),setVeh:v=>{vehSel=v},setJob:j=>{jobSel=j;const o=owned();if(!o.includes(j)){o.push(j);store.set('rr5-owned',JSON.stringify(o))}},useSkill,doSplit};
   window.claude?.hot?.snapshot?.(()=>({}));
   requestAnimationFrame(frame);
 }
