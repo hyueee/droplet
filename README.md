@@ -45,3 +45,11 @@ Every window creature is a real-time 3D model (legs, wings and tongues are anima
 - **Rain:** the window starts dry. Rain builds up gradually and drops splash as they land. Each weather spell lasts 25–50 seconds, and you get a warning before it changes.
 - **Radio:** the 📻 button switches stations: Hype FM (tense beats), Santai FM (lo-fi), Borak FM (DJ talk) and off. The DJ and the passengers (an aunty, an uncle and a kid) chat and laugh about what's happening. Voices use your device's built-in speech, and there's also rain on the glass and an engine hum.
 - **More creatures:** dragonflies (padi fields, tea, river, lake) hover, then zip at you. Moths (KL at night, Genting, Ipoh, the firefly river) are drawn to your drop and leave dust on it until you shake them off.
+
+## Look: retro spy noir
+The whole game uses a 1970s spy-title / noir graphic-novel style:
+- **Shading:** two tones only, a flat lit colour and a solid black shadow with a halftone edge, plus ink outlines (inverted hull).
+- **Palette:** scarlet, warm ivory, old gold and ink, with deep-red and wine accents. Each stop gets its own flat sky field, and any object that matches the sky switches to ivory or gold so it stays visible.
+- **Rain:** drops are ivory with an ink rim, and each has a deep-red offset silhouette.
+- **Effects:** 24 fps film grain, a black-and-white inversion on lightning, and diagonal black and scarlet mattes when you reach a new stop.
+- **Music:** Noir FM, a 132 BPM big-band swing (walking bass, swing ride, brass stabs). It speeds up as the danger rises.
